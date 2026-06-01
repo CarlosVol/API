@@ -1,0 +1,155 @@
+# RECEPCION
+# PETICIONES QUE PUEDEN HACERSE:
+# 1. Obtener la ocupacion de hoy
+#  GET /ocupacytoday
+# 2. Info de todas las habitaciones
+#  GET /habinfo
+# 3. Info de todas las reservas
+#  GET /reservas
+# 4. Info de todas las habitaciones ocupadas
+#  GET /ocupadas
+# 5.
+#
+
+
+### INICIO 
+  ### Obtener ocupacion de hoy
+  GET http://localhost:1234/inicio/ocupacytoday
+
+  ### Info de todas las habitaciones
+  GET http://localhost:1234/inicio/habinfo
+
+### Info de los ocupantes
+  GET http://100.72.193.50:1234/inicio/ocupantes
+
+  ### Info de los reservantes
+  GET http://100.72.193.50:1234/inicio/reservantes
+
+  ### Info de las reservas no pagas
+  GET http://localhost:1234/inicio/reservasnopagas
+
+  ### CHECK-IN
+  PATCH http://localhost:1234/inicio/checkin/38
+  Content-Type: application/json
+
+  [
+    {
+    "nombre": "Fernando Ruiz",
+    "tipoDocumento": "V",
+    "documento": "36925814",
+    "localidad": "Zaragoza",
+    "genero": "F"
+    },
+    {
+    "nombre": "Carlos Ruiz",
+    "tipoDocumento": "DNI",
+    "documento": "38925814",
+    "localidad": "Zaragoza",
+    "genero": "M"
+    }
+  ]
+
+  ### CHECK-OUT
+  PATCH http://localhost:1234/inicio/checkout/38
+
+### RESERVA
+
+  ### Verificar para modificar
+  POST http://localhost:1234/reserva/data/38
+  Content-Type: application/json
+
+  {
+    "action": "modificar"
+  }
+
+  ### Verificar para cancelar
+  POST http://100.72.193.50:1234/reserva/data/50
+  Content-Type: application/json
+
+  {
+    "action": "cancelar"
+  }
+
+  ### Modificar reserva
+  PATCH http://localhost:1234/reserva/update/38
+  Content-Type: application/json
+
+  {
+    "fechaReservaIn": "2023-10-01",
+    "fechaReservaOut": "2023-10-05"
+  }
+
+  ### Cancelar reserva
+  PATCH http://localhost:1234/reserva/cancel/38
+
+  ### Solicitar presupuesto
+  POST http://100.72.193.50:1234/reserva/presupuesto
+  Content-Type: application/json
+
+  {
+    "checkIn": "2025-05-01",
+    "checkOut": "2025-05-22",
+    "habitaciones": [3, 3, 2]
+  }
+
+  ### Crear reserva
+  POST http://localhost:1234/reserva/create
+  Content-Type: application/json
+
+  {
+    "nombre": "Fernando Paredes",
+    "tipoDocumento": "DNI",
+    "documento": "36925899",
+    "fechaNac": "1991-12-05",
+    "telefono": "789123456",
+    "correo": "fernando.ruiz@example.com",
+    "localidad": "Zaragoza",
+    "genero": "M",
+    "fechaReservaIn": "2025-05-01",
+    "fechaReservaOut": "2025-05-22",
+    "nroOcupantes": 6,
+    "habitaciones": [3, 3, 2],
+    "estadoReserva": 1,
+    "fechaPago": "2025-05-01",
+    "monto": 30080,
+    "referencia": "123456799"
+  }
+
+### HABITACIONES
+  ### Info de todas las habitaciones
+  GET http://100.72.193.50:1234/habstatus
+
+### ESTADISTICAS
+  ### Ocupacion total del hotel
+  GET http://localhost:1234/estadisticas/ocupacion
+
+  ### Ingresos del hotel
+  GET http://localhost:1234/estadisticas/ingresos
+
+  ### Localizacion de los clientes
+  GET http://localhost:1234/estadisticas/localizacion
+
+### CALENDARIO
+  GET http://localhost:1234/calendar
+
+### PAGOS
+  ### Info de los pagos
+  GET http://localhost:1234/pagos
+
+  ### Info de los pagos pendientes
+  GET http://localhost:1234/pagos/pending
+
+  ### Validar pago
+  PATCH http://localhost:1234/pagos/50
+
+### INFORME
+  GET http://localhost:1234/movimientos
+
+### LOGIN
+  POST http://100.72.193.50:1234/users/login
+  Content-Type: application/json
+
+  {
+    "username": "Pepito",
+    "password": "pepito@123.com"
+  }

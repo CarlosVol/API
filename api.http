@@ -1,0 +1,69 @@
+### Obtener todos los tipos de habitaciones
+GET http://localhost:1234/reservacion
+
+### Obtener un tipo de habitación por id
+GET http://localhost:1234/reservacion/3
+
+### Crear una reservación
+POST http://localhost:1234/reservacion
+Content-Type: application/json
+
+### Obtener presupuesto para factura
+POST http://100.72.193.50:1234/reservacion/presupuesto
+Content-Type: application/json
+
+{
+  "checkIn": "2025-05-01",
+  "checkOut": "2025-05-22",
+  "habitaciones": [3, 3, 2]
+}
+
+### Crear una reservación
+POST http://localhost:1234/reservacion
+Content-Type: application/json
+
+{
+  "nombre": "Fernando Paredes",
+  "tipoDocumento": "DNI",
+  "documento": "36925899",
+  "fechaNac": "1991-12-05",
+  "telefono": "789123456",
+  "correo": "fernando.ruiz@example.com",
+  "localidad": "Zaragoza",
+  "genero": "M",
+  "fechaReservaIn": "2025-05-01",
+  "fechaReservaOut": "2025-05-22",
+  "nroOcupantes": 6,
+  "habitaciones": [3, 3, 2],
+  "estadoReserva": 1,
+  "fechaPago": "2025-05-01",
+  "monto": 30080,
+  "referencia": "123456799"
+}
+
+### Pruebas de reserva
+POST http://localhost:1234/reservacion
+Content-Type: application/json
+
+{
+    "nombre": "Fernando Castro",
+    "tipoDocumento": "V",
+    "documento": "15792468",
+    "fechaNac": "1998-09-08",
+    "telefono": "0426-4681357",
+    "correo": "fernando.c@example.com",
+    "localidad": "Barinas",
+    "genero": "M",
+    "fechaReservaIn": "2025-05-05",
+    "fechaReservaOut": "2025-05-19",
+    "nroOcupantes": 4,
+    "habitaciones": [2, 6],
+    "estadoReserva": 1,
+    "fechaPago": "2025-06-05",
+    "monto": 8200,
+    "referencia": "REF-1579246"
+  }
+
+
+### Obtener habitaciones disponibles entre dos fechas
+GET http://localhost:1234/reservacion/available?fechaIn=2025-05-03&fechaOut=2025-05-05
